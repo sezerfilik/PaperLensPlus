@@ -1,0 +1,198 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>PaperLens Plus · Research explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f9;color:#162f3b;font:14px/1.5 Arial,sans-serif}button,select,input{font:inherit;color:inherit;border:1px solid #d8e0e3;border-radius:8px;background:white;padding:9px 13px;min-width:0}button,select,label,summary{cursor:pointer}button:hover,a:hover{color:#007c73;background:#effaf7}button:disabled{opacity:.5;cursor:default}svg{vertical-align:middle;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}header,aside,article{background:white}nav,main,.hero{width:min(1150px,92%);margin:auto}.row,nav,form,label,.tools{display:flex;align-items:center;gap:10px}nav{height:70px;gap:22px}nav button,.flat{border:0;background:none;padding:6px;font-weight:600}nav button{height:100%;border-radius:0;color:#5e707a}nav button.active{color:#007b72;box-shadow:inset 0 -3px}strong.logo{font-size:23px;letter-spacing:-1px;margin-right:22px}.logo svg{width:33px;height:33px;color:#07847a;margin-right:7px}.end{margin-left:auto}
+section{position:relative;overflow:hidden;background:#102f40;color:white}canvas{position:absolute;right:0;top:0;width:62%;height:100%;opacity:.86}.hero{position:relative;padding:31px 0 39px}h1{font:normal 40px Georgia;letter-spacing:-1px;margin:0 0 19px}form{background:white;padding:6px 6px 6px 18px;color:#506571;border-radius:12px;max-width:820px}form input{flex:1;border:none;font-size:16px}form select{border:0;border-left:1px solid #ddd;border-radius:0}.primary{background:#007e74;color:white;border:0;font-weight:bold;padding:13px 24px}.primary:hover{background:#07625e;color:white}
+main{display:grid;grid-template-columns:264px 1fr;gap:28px;align-items:start;padding:28px 0}aside,article,dialog{border:1px solid #dee5e8;border-radius:13px;padding:20px}aside{padding-top:13px}h2,h3,p{margin:0}h2{font-size:21px;letter-spacing:-.5px}h3{font-size:14px;margin-bottom:10px}hr{border:0;border-top:1px solid #e5eaec;margin:16px 0}label{padding:5px 0;font-size:13px}input[type=checkbox]{margin:0;accent-color:#007e74;width:16px;height:16px}aside input:not([type=checkbox]){width:100%;padding:8px}small,.muted{color:#627580;font-size:13px}.flat,a{color:#00776d}.tools{margin-bottom:15px}.tools select,.tools button{font-size:13px}article{margin-bottom:14px;padding:21px 24px}article:hover{border-color:#b4cdca}article p{margin:10px 0;color:#485e69;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.title{display:block;text-align:left;border:none;padding:0;background:none;font-size:19px;font-weight:600;letter-spacing:-.3px;line-height:1.35;margin:10px 0 6px}.title:hover{background:none}.tag{display:inline-block;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:bold;color:#415eb2;background:#eef2ff}.c1{color:#7950a4;background:#f4effb}.c2{color:#00766d;background:#e3f6f0}.c3{color:#975720;background:#fff3e6}.mark{padding:3px;color:#617684}.chosen svg{fill:#00857a;color:#00857a}.oa{color:#007b68;font-size:12px;font-weight:600}.wrap{flex-wrap:wrap}.meta{font-size:13px;color:#536c78}.grid{min-width:0;overflow-wrap:anywhere}dialog{width:min(680px,96%);color:inherit;padding:28px;overflow-wrap:anywhere}dialog::backdrop{background:#0b233c88}dialog p{line-height:1.7;margin:13px 0}dialog h2{margin:18px 0}#notice{color:#924815;margin-bottom:10px}#mobile{display:none}#more{margin:auto;display:block}[hidden]{display:none!important}
+@media(max-width:780px){main{display:block;padding-top:16px}aside{display:none;margin-bottom:16px}aside.open,#mobile{display:block}nav{gap:8px;height:60px}strong.logo{font-size:19px;margin-right:auto}.logo svg{width:24px;margin-right:3px}nav button{font-size:13px;padding:3px}nav button svg{display:none}.hero{padding:23px 0}h1{font-size:31px}form{flex-wrap:wrap;padding:6px;gap:3px}form select{order:4;width:100%;border:none;border-top:1px solid #eee}form input{width:50%;padding:7px}form svg{margin-left:5px}.primary{padding:10px 14px}.tools{flex-wrap:wrap;gap:7px}.tools>div{width:100%}.tools button,.tools select{padding:7px}article{padding:15px}.title{font-size:17px}.meta{font-size:12px}.row{gap:6px}.tools h2{font-size:19px}}
+#bars{display:flex;gap:7px;align-items:flex-end}#bars button{flex:1;padding:5px 1px;border:0;font-size:12px;color:#395766}#bars i{display:block;background:#269d92;border-radius:4px;margin:4px auto;width:85%}#bars button:hover i{background:#134154}#timeline{padding:14px 18px}#timeline b{font-size:13px}#timeline small{font-size:12px}
+
+#info table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#info td,#info th{text-align:right;padding:9px 5px;border-bottom:1px solid #dbe3e9}
+#info td:first-child,#info th:first-child{text-align:left}
+#info th{color:#157469;background:#eaf7f6} 
+#info .meter{background:#eaf0f2;border-radius:5px;height:7px;overflow:hidden;margin:5px 0 12px}
+#info .meter b{display:block;background:#148275;height:100%}
+@media(max-width:520px){.logo small{display:none}nav{gap:4px}nav button{font-size:12px}#bars{gap:2px}#bars button{font-size:11px}#timeline{padding:12px 6px}#info table{font-size:12px}dialog{padding:16px}strong.logo{font-size:16px}}
+</style>
+<header><nav><strong class=logo><svg viewBox="0 0 32 32"><path d="M3 6q7-2 13 3 6-5 13-3v18q-6-2-13 3-6-5-13-3zM16 9v18M7 11l5 2m-5 3 5 2m9-5 4-2m-4 7 4-2" /></svg>PaperLens <small>PLUS</small></strong><button id=explore class=active>Explore</button><button id=saved>Saved (<span id=count></span>)</button><button class=end id=report>Model</button><button id=help>Guide</button></nav></header>
+<section><canvas id=wave></canvas><div class=hero><h1>Explore research <small style="color:#91e3d5">2020–2026 · Offline archive</small></h1><form id=search><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id=q maxlength=350 aria-label="Keywords" value="" placeholder="Keywords, phrase or DOI"><select id=provider aria-label=Source><option>Offline archive</option><option>Europe PMC + Scholar</option><option>Europe PMC</option><option>Scholar</option></select><button class=primary>Search</button></form></div></section>
+<main><aside id=filters><div class=row><b style="font-size:17px">Filters</b><button id=reset class="end flat">Reset all</button></div><hr><div id=offlineOnly><h3>Archive selection</h3><label><input type=checkbox id=added>New in Plus <small id=newCount class=end></small></label><hr></div><h3>Methodology</h3><div id=methods></div><hr><h3>Publication year</h3><div class=row><input id=from type=number placeholder=From aria-label="From year">–<input id=to type=number placeholder=To aria-label="To year"></div><hr><h3>Availability</h3><label><input type=checkbox id=oa>Open access only</label><label><input type=checkbox id=ab>Has abstract</label><label><input type=checkbox id=indexed>Indexed methods only</label><hr><h3>Local model</h3><select id=predicted style="width:100%;margin-bottom:9px" aria-label="Predicted design"><option value="">All predicted designs</option></select><select id=mlfilter style="width:100%" aria-label="Model filter"><option value="">All predictions</option><option value="strong">Score ≥ 0.70</option><option value="close">Top two scores within 0.10</option><option value="gap">Model fills missing label</option><option value="conflict">Check disagreement</option></select><p class=muted style="margin-top:8px">Model scores are estimates. Open a paper to inspect the evidence.</p><hr><h3>Minimum citations</h3><input id=cites type=number min=0 placeholder="Any" aria-label="Minimum citations"><hr><h3>Author or journal</h3><input id=author placeholder="Filter by name" aria-label="Author or journal"></aside>
+<div class=grid><div class=tools><div><h2 id=total aria-live=polite>Loading papers…</h2><small id=scope></small></div><button id=mobile>Filters</button><select class=end id=sort aria-label=Sort><option>Source order</option><option>Most cited</option><option>Newest first</option><option>Oldest first</option></select><button id=csv><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Export CSV</button></div><article id=timeline hidden></article><div role=status id=notice></div><div id=list></div><button id=more hidden>Load more</button></div></main>
+<dialog id=detail><button class=end style="display:block" onclick="this.closest('dialog').close()">Close ×</button><div id=info></div></dialog>
+<script src=model.js></script><script src=methods.js></script><script>
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function wave(){
+ const c=$('wave'),g=c.getContext('2d'),w=c.width=c.clientWidth*2,h=c.height=c.clientHeight*2
+ for(let i=0;i<47;i++)for(let j=0;j<170;j++){
+ let x=j/170,y=i/47
+ g.fillStyle='rgba(99,226,207,'+x*x*(.35+.62*Math.sin(y*3))+')'
+ g.beginPath();g.arc(x*w,h*(.39+.54*y+.31*Math.sin(x*8+y*3.3)+.14*Math.cos(x*13-y*2)),1+x*1.65,0,7);g.fill()
+ }}
+wave();window.onresize=wave
+const local=location.host==='127.0.0.1:8765'
+if(!local){$('provider').remove(3);$('provider').remove(1)}
+let archive=[],isArchive=true
+const stats=MODEL_STATS
+$('newCount').textContent=stats.new.toLocaleString('en-US')
+$('predicted').innerHTML+=model.labels.map(name=>'<option>'+esc(name)+'</option>').join('')
+$('provider').onchange=()=>{$('q').required=$('provider').selectedIndex!==0;$('q').placeholder=$('q').required?'Keywords, phrase or DOI':'Search all papers or leave blank'}
+let rows=[],shown=[],book=[],saved=false,expanded=false,selected=new Set(),limit=12,version=0,scope='Europe PMC · Offline archive',cursor='',query='',busy=false
+try{book=JSON.parse(localStorage.paperlens||'[]')}catch{}
+function clean(s=''){return s.replace(/<[/]?[a-zA-Z][^<>]*>/g,' ').replace(/\s+/g,' ').trim()}
+function parse(p){
+ p.title=clean(p.title||'Untitled');p.abstractText=clean(p.abstractText)
+ return {title:p.title,abstract:p.abstractText,authors:p.authorString||'',journal:p.journalTitle||p.journalInfo?.journal?.medlineAbbreviation||'',year:+p.pubYear||0,citations:p.citedByCount??null,oa:p.isOpenAccess==='Y',...(p.methods?{methods:p.methods,ml:p.ml}:analyze(p)),batch:p.batch||'Live',split:p.part||"live",doi:p.doi||'',url:p.link||'https://europepmc.org/article/'+encodeURIComponent(p.source)+'/'+encodeURIComponent(p.id),source:p.link?'Scholar':'Europe PMC',pmc:p.pmcid||''}
+}
+const mark='<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>'
+function render(){
+ $('count').textContent=book.length
+ const data=saved?book:rows, term=$('author').value.trim().toLowerCase()
+ const valid=p=>Object.keys(p.methods).filter(k=>!$('indexed').checked||p.methods[k].startsWith('Indexed'))
+ const mlFilter=$('mlfilter').value
+ $('offlineOnly').hidden=!isArchive&&!saved
+ const predicted=$('predicted').value
+ const accept=p=>{
+  if($('added').checked && p.batch!=='Plus')return false
+  if(predicted && p.ml?.label!==predicted)return false
+  if(!mlFilter)return true
+  if(!p.ml)return false
+  if(mlFilter==='close')return p.ml.score-p.ml.secondScore<=0.10
+  if(p.ml.label==='Other'||p.ml.score<.70)return false
+  return mlFilter==='strong'||(mlFilter==='gap'?Object.values(p.methods).some(x=>x.startsWith('Model estimate')):!p.methods[p.ml.label])
+ }
+ const pool=data.filter(p=>accept(p)&&(!$('oa').checked||p.oa)&&(!$('ab').checked||p.abstract)&&(!$('from').value||p.year>=+$('from').value)&&(!$('to').value||(p.year&&p.year<=+$('to').value))&&(!$('cites').value||(p.citations!==null&&p.citations>=+$('cites').value))&&(p.authors+' '+p.journal).toLowerCase().includes(term)&&valid(p).length)
+ const counts={}
+ for(let p of pool)for(let k of valid(p))counts[k]=(counts[k]||0)+1
+ let names=[...new Set([...selected,...Object.keys(counts).sort((a,b)=>counts[b]-counts[a])])]
+ $('methods').innerHTML=names.slice(0,expanded?Infinity:Math.max(6,selected.size)).map(k=>'<label><input type=checkbox value="'+esc(k)+'" '+(selected.has(k)?'checked':'')+'>'+esc(k)+'<small class=end>'+(counts[k]||0)+'</small></label>').join('')+(names.length>6?'<button class=flat id=expand>'+(expanded?'Show fewer':'Show all '+names.length)+'</button>':'')
+ if($('expand'))$('expand').onclick=()=>{expanded=!expanded;render()}
+ shown=pool.filter(p=>!selected.size||valid(p).some(k=>selected.has(k)))
+ const sort=$('sort').selectedIndex
+ if(sort)shown.sort((a,b)=>sort===1?(b.citations??-1)-(a.citations??-1):sort===2?b.year-a.year:(a.year||9999)-(b.year||9999))
+ $('total').textContent=(saved?'Saved papers':'Search results')+' ('+shown.length+')'
+ $('scope').textContent=(saved?'This browser':scope)+' · '+data.length+' loaded'
+ $('csv').disabled=!shown.length
+ $('timeline').hidden=saved||!isArchive||!shown.length
+ if(!$('timeline').hidden){
+ const years=[2020,2021,2022,2023,2024,2025,2026],n=years.map(y=>shown.filter(p=>p.year===y).length)
+ $('timeline').innerHTML='<div class="row wrap"><b>Publications by year</b><small class=end>'+shown.filter(p=>p.oa).length+' open access</small></div><div id=bars>'+n.map((v,i)=>'<button data-year="'+years[i]+'">'+v+'<i style="height:'+Math.round(50*v/Math.max(1,...n))+'px"></i>'+years[i]+'</button>').join('')+'</div><small>Click a year to filter. Click again for all years.</small>'
+ }
+ $('list').innerHTML=shown.slice(0,limit).map((p,i)=>{
+ let on=book.some(b=>b.url===p.url)
+ return '<article><div class="row wrap">'+Object.keys(p.methods).map(k=>'<span class="tag c'+((Object.keys(rules).indexOf(k)+4)%4)+'">'+(p.methods[k].startsWith('Model estimate')?'ML · ':'')+esc(k)+'</span>').join('')+(p.batch==='Plus'?'<small>New in Plus</small>':'')+(p.oa?'<span class=oa>Open access</span>':'')+'<button data-save="'+i+'" aria-label="'+(on?'Unsave':'Save')+' paper" class="end flat mark '+(on?'chosen':'')+'">'+mark+'</button></div><button class=title data-read="'+i+'">'+esc(p.title)+'</button><div class=meta>'+esc([p.authors.split(',')[0]+(p.authors.includes(',')?' et al.':''),p.journal,p.year||'',p.source==='Scholar'?'Scholar':''].filter(Boolean).join('  ·  '))+'</div><p>'+esc(p.abstract||'No abstract supplied by this source.')+'</p><div class=row><small>'+(p.citations===null?'Citations unavailable':Number(p.citations).toLocaleString('en-US')+' citations')+'</small><button class="flat end" data-read="'+i+'">View paper →</button></div></article>'
+ }).join('')||'<article>'+(busy?'Searching…':saved&&!book.length?'Bookmark a paper in Explore to save it here.':data.length?'No matches. Reset filters or load more papers.':'No papers found. Try different keywords.')+'</article>'
+ $('more').hidden=busy||limit>=shown.length&&(saved||!cursor)
+ $('more').textContent=limit<shown.length?'Show more papers':'Get next 50 from Europe PMC'
+}
+$('timeline').onclick=e=>{
+ const y=e.target.closest('button')?.dataset.year
+ if(!y)return
+ $('from').value=$('to').value=$('from').value===y&&$('to').value===y?'':y;limit=12;render()
+}
+function reset(){$('predicted').value='';$('mlfilter').value='';selected.clear();expanded=false;for(let i of document.querySelectorAll('aside input')){if(i.type==='checkbox')i.checked=false;else i.value=''}limit=12;render()}
+$('reset').onclick=reset
+$('filters').oninput=e=>{if(e.target.closest('#methods')){if(e.target.checked)selected.add(e.target.value);else selected.delete(e.target.value)}limit=12;render()}
+$('sort').onchange=render
+$('mobile').onclick=()=>{$('filters').classList.toggle('open');if($('filters').classList.contains('open'))$('filters').scrollIntoView()}
+function tab(b){saved=b;$('explore').classList.toggle('active',!b);$('saved').classList.toggle('active',b);$('notice').hidden=b;reset()}
+$('saved').onclick=()=>tab(true);$('explore').onclick=()=>tab(false)
+function dialog(html){$('info').innerHTML=html;$('detail').showModal();$('detail').scrollTop=0}
+$('report').onclick=()=>{
+ const table=['25','26'].map(y=>{
+ const n=stats['test'+y],scores=stats['test'+y+'scores']
+ const pct=k=>(100*scores[k]/n).toFixed(2)+'%'
+ return '<tr><td>20'+y+'</td><td>'+n+'</td><td>'+pct('max')+'</td><td><b>'+pct('plus')+'</b></td></tr>'
+ }).join('')
+ dialog('<h2>Model evaluation</h2><p>'+stats.train.toLocaleString('en-US')+' training papers · 2020–2024</p><table><tr><th>Test</th><th>Papers</th><th>Max</th><th>Plus</th></tr>'+table+'</table><p>Accuracy measures agreement with one indexed publication type per paper. Both models read only English titles and abstracts. The indexed types are for scoring and filtering.</p><p>The 2025 set was used in the earlier comparison. The 2026 set is new. Neither test set was used for fitting. These samples were selected by publication type. The results do not estimate accuracy on an arbitrary search.</p><hr><h3>What changed</h3><p>Plus adds '+stats.addedTrain.toLocaleString('en-US')+' training examples and represents title terms separately. Use the predicted design filter to explore each class, or compare close predictions with the original abstract.</p>')
+}
+$('help').onclick=()=>dialog('<h2>Search guide</h2><p>The offline archive has '+archive.length+' Europe PMC records, sampled by publication type and year on 22 Dec 2026. Counts describe this sample only. Search words together, use quotation marks for a phrase or prefix an exclusion with a minus sign. Leave blank to see everything. Switch to Europe PMC for live results. Use quotes for a phrase or enter a DOI.</p><p>Filters and sorting apply to loaded papers. Search loads 50 Europe PMC records per page. Select multiple study designs to include any of them. Other filters narrow the set. Missing values are excluded when a corresponding filter is active.</p><p>The offline classifier learned from '+stats.train+' indexed records. Select Model to compare the 2025 and 2026 tests. Archive selection limits the list to newly collected papers, including earlier publication years. It only fills missing labels with scores of at least 0.70. The separate prediction in paper details is a model estimate, not a calibrated probability. Other includes records outside the six target types. Method labels use English publication types, titles and abstracts. A phrase may refer to another study. Open a paper to inspect the evidence or select Indexed methods only. Counts overlap.</p><p>Bookmarks stay in this browser. CSV includes all filtered records, even those below the visible list.</p>'+(local?'<p>SciHub.search queries Scholar for up to 10 additional titles and links. Scholar-only records lack structured metadata.</p>':''))
+$('list').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ if(b.dataset.save!==undefined){
+ const p=shown[b.dataset.save];book=book.some(a=>a.url===p.url)?book.filter(a=>a.url!==p.url):[p,...book]
+ try{localStorage.paperlens=JSON.stringify(book)}catch{alert('Storage unavailable. Changes are temporary.')}render();return}
+ const p=shown[b.dataset.read]
+ const link=(u,t)=>/^https?:\/\//i.test(u)?'<a target=_blank rel="noopener noreferrer" href="'+esc(u)+'">'+t+' ↗</a>':''
+ dialog('<h2>'+esc(p.title)+'</h2><p class=meta>'+esc([p.authors,p.journal,p.year||''].filter(Boolean).join(' · '))+'</p><div class="row wrap">'+link(p.url,p.source==='Scholar'?'Original source':'Europe PMC')+(p.doi?link('https://doi.org/'+p.doi,'DOI'):'')+(p.pmc?link('https://pmc.ncbi.nlm.nih.gov/articles/'+p.pmc+'/','Full text'):'')+'</div><hr><h3>Method evidence</h3>'+Object.entries(p.methods).map(([k,v])=>'<b>'+esc(k)+'</b> — '+esc(v)).join('<br>')+'<hr><h3>Local model · '+esc(p.split||'saved')+'</h3>'+(p.ml?'<p>'+esc(p.ml.label)+' · score '+p.ml.score.toFixed(3)+'<div class=meter><b style="width:'+Math.round(p.ml.score*100)+'%"></b></div>'+(p.ml.alternative?'Next · '+esc(p.ml.alternative)+' · score '+p.ml.secondScore.toFixed(3)+'<div class=meter><b style="background:#7897a8;width:'+Math.round(p.ml.secondScore*100)+'%"></b></div>':'')+'Influential terms: '+esc(p.ml.terms.join(', '))+'</p>':'Abstract too short or missing.')+(local&&p.abstract?'<button id=deep class=primary>Türkçe analiz · Ollama</button><p id=summary style="white-space:pre-line"></p>':'')+'<hr><h3>Abstract</h3><p>'+esc(p.abstract||'Unavailable')+'</p>')
+ const deep=$('deep'),summary=$('summary')
+ if(deep)deep.onclick=async()=>{
+ deep.disabled=true;summary.textContent='Yerel model çalışıyor…'
+ try{const response=await fetch('/analyze',{method:'POST',headers:{'X-PaperLens':'1'},body:JSON.stringify([p.title,p.abstract]),signal:AbortSignal.timeout(190000)})
+ if(!response.ok)throw Error()
+ const a=await response.json()
+ summary.textContent=['Model yorumu · '+a.model,'Tasarım · '+a.tasarim,'Örneklem · '+a.orneklem,'Bulgu · '+a.bulgu,'Kaynak metin · '+a.kanit].join('\n')
+ }catch{summary.textContent='Yanıt alınamadı. Ollama servisinin çalıştığını ve seçilen modelin kurulu olduğunu kontrol et.'}
+ finally{deep.disabled=false}
+ }
+}
+$('csv').onclick=()=>{
+ const keys=Object.keys(shown[0]),cell=v=>{let s=String(v??'');return '"'+(/^\s*[=+@-]/.test(s)?"'":'')+s.replaceAll('"','""')+'"'}
+ const chunks=['\ufeff'+keys.join(',')+'\r\n']
+ for(let i=0;i<shown.length;i+=500){
+ const part=shown.slice(i,i+500).map(p=>keys.map(k=>cell(['methods','ml'].includes(k)?JSON.stringify(p[k]):p[k])).join(',')).join('\r\n')
+ chunks.push(new Blob([part+'\r\n']))
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:'text/csv'}));a.download='PaperLensPlus.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+async function get(url,headers={}){
+ const r=await fetch(url,{headers,signal:AbortSignal.timeout(25000)})
+ if(!r.ok)throw Error();return r.json()
+}
+async function run(next=false){
+ const id=++version,provider=local?$('provider').selectedIndex-1:1
+ if(!next && $('provider').selectedIndex===0){
+ isArchive=true;busy=false;cursor='';query=$('q').value.trim();$('notice').textContent=''
+ const words=query.toLowerCase().match(/-?"[^"]+"|\S+/g)||[]
+ rows=words.length?archive.filter(p=>{
+ const t=(p.title+' '+p.abstract+' '+p.doi+' '+p.url).toLowerCase()
+ return words.every(w=>{const term=w.replace(/^-/, '').replaceAll('"','');return w.startsWith('-')?!t.includes(term):t.includes(term)})
+ }):archive
+ scope='Offline · '+(query||'Europe PMC');tab(false);return
+ }
+ isArchive=false
+ if(!next){query=$('q').value.trim();if(!query)return;cursor='';rows=[];scope='“'+query+'”';tab(false)}
+ busy=true;render();$('notice').textContent='Searching…'
+ const warn=[],start=cursor||'*'
+ const term=/^10\.\d{4,9}\//.test(query)?'DOI:"'+query+'"':query
+ const params=new URLSearchParams({query:term,format:'json',pageSize:50,resultType:'core',cursorMark:start})
+ async function pmc(){
+ try{
+ const d=await get('https://www.ebi.ac.uk/europepmc/webservices/rest/search?'+params)
+ if(id!==version)return
+ const papers=d.resultList.result.map(parse)
+ rows=rows.concat(papers);cursor=papers.length===50&&d.nextCursorMark!==start?d.nextCursorMark:''
+ if(!papers.length&&!next)warn.push('No Europe PMC matches.')
+ }catch{warn.push('Europe PMC unavailable. Retry the search.')}
+ }
+ async function scholar(){
+ try{
+ const d=await get('/scholar?q='+encodeURIComponent(query),{'X-PaperLens':'1'})
+ if(!d.length)throw Error()
+ return d.map(parse)
+ }catch{warn.push('Scholar returned no usable records or blocked the request.');return []}
+ }
+ const [_,extra]=await Promise.all([next||provider!==2?pmc():null,!next&&provider!==1?scholar():[]])
+ if(id!==version)return
+ const seen=new Set()
+ rows=rows.concat(extra).sort((a,b)=>Number(a.source==='Scholar')-Number(b.source==='Scholar')).filter(p=>{
+ const k=p.title.toLowerCase().replace(/^\[(pdf|html)\]/,'').replace(/[^\p{L}\p{N}]/gu,'')
+ if(seen.has(k))return false;seen.add(k);return true})
+ busy=false;$('notice').textContent=warn.join(' ');if(next)limit+=12;render()
+}
+$('search').onsubmit=e=>{e.preventDefault();run()}
+$('more').onclick=()=>{if(limit<shown.length){limit+=12;render()}else run(true)}
+async function loadArchive(){
+ const blocks=ARCHIVE_DATA
+ for(const encoded of blocks){
+  const raw=atob(encoded),bytes=new Uint8Array(raw.length)
+  for(let j=0;j<raw.length;j++)bytes[j]=raw.charCodeAt(j)
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+  const page=await new Response(stream).json()
+  for(const p of page)archive.push(parse(p))
+  if(!version)$('total').textContent='Opening archive · '+archive.length+' / '+stats.total
+ }
+ if(archive.length!==stats.total)throw Error()
+ if(!version||isArchive)run()
+}
+loadArchive().catch(()=>{$('notice').textContent='Archive could not load. Use a current browser or select Europe PMC for live search.'})
+</script></html>

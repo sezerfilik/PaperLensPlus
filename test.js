@@ -1,0 +1,6 @@
+const fs=require('fs'),assert=require('assert')
+const classify=Function(fs.readFileSync('methods.js','utf8')+';return classify')()
+for(const [title,label] of [['a cohort study','Cohort study'],['a randomized controlled trial','Randomized trial'],['No design','Unclassified'],['Cross-sectional study','Cross-sectional']])assert(label in classify({title}))
+assert(!('Randomized trial' in classify({title:'Systematic review of RCT studies'})))
+assert.equal(require('./seed.json').length,100)
+console.log('Method tests passed')

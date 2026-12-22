@@ -1,0 +1,28 @@
+PaperLens Plus • 22 Aralık 2026
+
+1. ZIP'i çıkart. PaperLensPlus.html dosyasını güncel bir tarayıcıda aç. Arşiv 57.156 başlık ve özet içerir. Yükleme sayacı bitene kadar bekle. Temel kullanım için internet veya Python gerekmez.
+2. Offline archive'da İngilizce arama yap. Örnek arama
+   "heart failure" -diabetes
+   Boş arama tüm arşivi getirir. New in Plus yalnız bu sürümde eklenen 36.460 makaleyi gösterir. Canlı arama için Europe PMC'yi seç.
+3. Methodology, kaynak ve metin kurallarından gelen etiketleri kullanır. Indexed methods only seçeneği, yayın türleriyle eşleşenleri süzer. Kaynak ve kural etiketleri yoksa ve model skoru en az 0,70 ise Other dışındaki tahmin ML işaretiyle eklenir.
+4. Local model bölümünde bağımsız tahmine göre filtrele. Top two scores within 0.10, iki yöntem arasında yakın skor alanları seçer. View paper içinde ikinci tahmin, skoru etkileyen terimler ve kaynak bağlantısı bulunur. Skor kalibre edilmiş bir olasılık değildir.
+5. Model düğmesi iki testin sonuçlarını yan yana açar. Saved, bu tarayıcıda saklanan makaleleri gösterir. Export CSV, filtreleri geçen tüm yüklü kayıtları dışa aktarır. Büyük aktarımlarda tarayıcının bellek kullanımı artar.
+
+Ölçüm
+Europe PMC MED kaynaklarında 77 yeni sorguyla 38.500 kayıt toplandı. Eski arşivle eşleşen 1.786 yayın, 30 ek tekrar ve 224 yetersiz kayıt çıkarıldı. PMID, DOI, sadeleştirilmiş başlık veya özet eşleşmesi tekrar kabul edildi. Aynı başlığı kullanan farklı yayınlar elenmiş olabilir. Yeterli özet için en az 250 karakter arandı. Tam metinler taranmadı.
+İngilizce yayın türlerine göre örnekleme yapıldı. 2020–24 için her yıl 1 Ocak–28 Nisan ve 1 Mayıs–28 Ağustos, 2026 için 1 Ocak–28 Eylül aralığından her sorgunun ilk 500 sonucunu aldık. Yıllık sayılar yayın sıklığını temsil etmez. 2025 testinin kayıtları önceki sürümden korunmuştur.
+Eğitim 17.295 önceki + 32.965 yeni = 50.260 makale. 2025 testi 2.393, 2026 testi 3.495, yalnızca arşiv 1.008. Eğitimde başlık ve özet için TF-IDF ve çok sınıflı lojistik regresyon kullanıldı. Plus başlıktaki kelimeleri ve kelime çiftlerini ayrı bir özellik grubu olarak da işler.
+Referans ölçüt, uzmanın tam metinden belirlediği tasarım değil, dizindeki tek bir yayın türüdür. Birden çok türde sırasıyla meta-analiz, sistematik derleme, randomize çalışma, olgu, gözlemsel çalışma, derleme önceliklidir. Kalanlar Other grubundadır. Testler yalnızca model tahminini ölçer. Veri miktarı ve özellikler birlikte değiştiği için fark tek bir etkene bağlanamaz.
+
+2025 ortak testinde Max 2.055/2.393, Plus 2.062/2.393. Kazanım 7. Eşleşmiş kesin McNemar p=0,60. Bu testte belirgin bir üstünlük gösterilemedi. Sistematik derleme F1 değeri %79,91'den %78,56'ya geriledi.
+2026 yeni testinde Max 2.879/3.495, Plus 2.943/3.495. Kazanım 64. Eşleşmiş kesin McNemar p<0,001. Meta-analiz duyarlılığı %63,22. Bu sınıfta yöntem sekmesini ve özeti ayrıca kontrol et.
+
+audit.csv her kaydın Europe PMC bağlantısını, veri ayrımını ve tahminlerini içerir. Max tahminleri yalnızca iki test grubunda hesaplandı. Eğitim satırlarının skorları bağımsız test sonucu değildir.
+queries.csv sorguların adreslerini ve sayıları, excluded.csv çıkarılanları, metrics.txt sınıf bazında sonuçları, summary.json karşılaştırma sayılarını gösterir.
+
+İsteğe bağlı Python kullanımı
+Bu klasörde terminal açıp şu iki komutu çalıştır.
+python -m pip install -r requirements.txt
+python app.py
+http://127.0.0.1:8765/
+Scholar erişimi kaynağa bağlıdır. Türkçe analiz için Ollama servisi ve ollama pull qwen3:8b gerekir. Bu sürümde gerçek Ollama yanıtı ve canlı Scholar bağlantısı doğrulanmadı.

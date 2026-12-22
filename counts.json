@@ -1,0 +1,13 @@
+{
+  "raw": 38500,
+  "duplicate": 30,
+  "incomplete": 224,
+  "in_max": 1786,
+  "train": 50260,
+  "archive": 1008,
+  "test25": 2393,
+  "test26": 3495,
+  "new": 36460,
+  "total": 57156,
+  "addedTrain": 32965
+}

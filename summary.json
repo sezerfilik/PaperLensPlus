@@ -1,0 +1,27 @@
+{
+  "raw": 38500,
+  "duplicate": 30,
+  "incomplete": 224,
+  "in_max": 1786,
+  "train": 50260,
+  "archive": 1008,
+  "test25": 2393,
+  "test26": 3495,
+  "new": 36460,
+  "total": 57156,
+  "addedTrain": 32965,
+  "test25scores": {
+    "max": 2055,
+    "plus": 2062,
+    "fixed": 69,
+    "lost": 62,
+    "mcnemar_p": 0.6002946177102677
+  },
+  "test26scores": {
+    "max": 2879,
+    "plus": 2943,
+    "fixed": 133,
+    "lost": 69,
+    "mcnemar_p": 7.894420315923235e-06
+  }
+}

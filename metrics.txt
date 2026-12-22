@@ -1,0 +1,62 @@
+test25 / max | 2055 / 2393
+                   precision    recall  f1-score   support
+
+      Case report     0.9970    0.9569    0.9765       348
+    Meta-analysis     0.9081    0.7493    0.8211       343
+    Observational     0.8924    0.9026    0.8974       349
+            Other     0.8136    0.7161    0.7617       317
+ Randomized trial     0.9197    0.9651    0.9418       344
+           Review     0.8377    0.7737    0.8045       327
+Systematic review     0.7027    0.9260    0.7991       365
+
+         accuracy                         0.8588      2393
+        macro avg     0.8673    0.8557    0.8575      2393
+     weighted avg     0.8669    0.8588    0.8587      2393
+
+test25 / plus | 2062 / 2393
+                   precision    recall  f1-score   support
+
+      Case report     0.9882    0.9626    0.9753       348
+    Meta-analysis     0.9117    0.7522    0.8243       343
+    Observational     0.9119    0.9198    0.9158       349
+            Other     0.8089    0.7476    0.7770       317
+ Randomized trial     0.9252    0.9709    0.9475       344
+           Review     0.8441    0.7615    0.8006       327
+Systematic review     0.6979    0.8986    0.7856       365
+
+         accuracy                         0.8617      2393
+        macro avg     0.8697    0.8590    0.8609      2393
+     weighted avg     0.8693    0.8617    0.8619      2393
+
+{'max': 2055, 'plus': 2062, 'fixed': 69, 'lost': 62, 'mcnemar_p': np.float64(0.6002946177102677)}
+test26 / max | 2879 / 3495
+                   precision    recall  f1-score   support
+
+      Case report     0.9732    0.9459    0.9593       499
+    Meta-analysis     0.8704    0.5826    0.6980       484
+    Observational     0.8339    0.9340    0.8811       500
+            Other     0.8184    0.6401    0.7183       514
+ Randomized trial     0.9171    0.9539    0.9352       499
+           Review     0.8691    0.7857    0.8253       490
+Systematic review     0.6142    0.9194    0.7364       509
+
+         accuracy                         0.8237      3495
+        macro avg     0.8423    0.8231    0.8220      3495
+     weighted avg     0.8414    0.8237    0.8218      3495
+
+test26 / plus | 2943 / 3495
+                   precision    recall  f1-score   support
+
+      Case report     0.9774    0.9519    0.9645       499
+    Meta-analysis     0.9080    0.6322    0.7454       484
+    Observational     0.8609    0.9160    0.8876       500
+            Other     0.8074    0.7179    0.7600       514
+ Randomized trial     0.9210    0.9579    0.9391       499
+           Review     0.8753    0.8020    0.8371       490
+Systematic review     0.6490    0.9116    0.7582       509
+
+         accuracy                         0.8421      3495
+        macro avg     0.8570    0.8414    0.8417      3495
+     weighted avg     0.8559    0.8421    0.8415      3495
+
+{'max': 2879, 'plus': 2943, 'fixed': 133, 'lost': 69, 'mcnemar_p': np.float64(7.894420315923235e-06)}
